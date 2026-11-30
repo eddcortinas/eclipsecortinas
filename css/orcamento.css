@@ -228,11 +228,10 @@ label[hidden] { display: none; }
 .c-col { grid-area: col; } .c-var { grid-area: var; } .c-cor { grid-area: cor; } .c-bk { grid-area: bk; }
 .c-desc { grid-area: desc; } .c-unit { grid-area: unit; }
 
-/* Quadro de tecido e acabamento: as partes visíveis ficam uma embaixo da outra, 12px entre elas
-   (8px depois do título); parte escondida não deixa espaço */
-.item__tecido { display: flex; flex-direction: column; gap: 12px; margin: 14px 14px 0; padding: 12px; border-radius: 12px; background: #eef4fa; }
+/* Quadro de tecido e acabamento */
+.item__tecido { margin: 14px 14px 0; padding: 12px; border-radius: 12px; background: #eef4fa; }
 .item__tecido[hidden] { display: none; }
-.item__tecido-titulo { margin: 0 0 -4px; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--suave); }
+.item__tecido-titulo { margin: 0 0 8px; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--suave); }
 .item__tecido-campos { grid-template-columns: 2fr 1fr 1fr; grid-template-areas: "col var cor"; }
 .item__tecido-campos:not(:has(.c-var:not([hidden]))) { grid-template-areas: "col cor ."; }
 /* Só o franzimento (tecido com blackout, sem tabela de tecidos) */
@@ -243,6 +242,7 @@ label[hidden] { display: none; }
 .item__opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .item__opcoes:not(:has(> :not([hidden]))) { display: none; }
 .item__tecido-campos:not(:has(> :not([hidden]))) { display: none; }
+.item__tecido-campos + .item__opcoes { margin-top: 12px; }
 .item__adicionais { display: contents; }
 .item__adicionais[hidden] { display: none; }
 /* Adicionais (kit premium, base cunha, redutor de peso, guia...) como botões de marcar */
@@ -262,9 +262,11 @@ label[hidden] { display: none; }
 .item__adicional[hidden] { display: none; }
 .item__adicional input { width: 18px; height: 18px; padding: 0; accent-color: var(--azul); flex: none; }
 .item__adicional:has(input:checked) { border-color: var(--azul); background: var(--azul-claro); color: var(--azul); font-weight: 600; }
-/* Bandô: rótulo e um botão por tipo (marcar um desmarca os outros) */
-.item__bando { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Bandô: rótulo e um botão por tipo (marcar um desmarca os outros), 12px abaixo do que vem antes */
+.item__bando { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .item__bando[hidden] { display: none; }
+/* Quadro só com o bandô (sem tecido, guia nem adicionais): fica logo abaixo do título */
+.item__tecido:not(:has(.item__tecido-campos > :not([hidden]), .item__opcoes > :not([hidden]))) .item__bando { margin-top: 0; }
 .item__bando-rotulo { margin-right: 4px; font-weight: 700; font-size: .85rem; }
 .item__bando-rotulo small { font-weight: 500; font-size: .78rem; color: var(--suave); }
 
